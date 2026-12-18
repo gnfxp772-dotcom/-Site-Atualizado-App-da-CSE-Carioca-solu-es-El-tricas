@@ -1,0 +1,360 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'gnfxp772@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'cpf', 'whatsapp', 'phone',
+          'zipCode', 'street', 'number', 'neighborhood', 'complement',
+          'city', 'state', 'pushEnabled', 'role', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && (!('cpf' in data) || (data.cpf is string && data.cpf.size() <= 20))
+        && (!('whatsapp' in data) || (data.whatsapp is string && data.whatsapp.size() <= 30))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 30))
+        && (!('zipCode' in data) || (data.zipCode is string && data.zipCode.size() <= 16))
+        && (!('street' in data) || (data.street is string && data.street.size() <= 160))
+        && (!('number' in data) || (data.number is string && data.number.size() <= 20))
+        && (!('neighborhood' in data) || (data.neighborhood is string && data.neighborhood.size() <= 80))
+        && (!('complement' in data) || (data.complement is string && data.complement.size() <= 80))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 80))
+        && (!('state' in data) || (data.state is string && data.state.size() <= 10))
+        && (!('pushEnabled' in data) || data.pushEnabled is bool)
+        && data.role in ['client', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll([
+          'clientId', 'clientName', 'clientAddress', 'serviceName',
+          'date', 'time', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'clientId', 'clientName', 'clientNeighborhood', 'clientAddress',
+          'clientPhone', 'serviceName', 'description', 'date', 'time',
+          'status', 'price', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.clientId)
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
+        && (!('clientNeighborhood' in data) || (data.clientNeighborhood is string && data.clientNeighborhood.size() <= 80))
+        && data.clientAddress is string && data.clientAddress.size() >= 4 && data.clientAddress.size() <= 220
+        && (!('clientPhone' in data) || (data.clientPhone is string && data.clientPhone.size() <= 30))
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 100
+        && (!('description' in data) || (data.description is string && data.description.size() <= 800))
+        && data.date is string && data.date.size() >= 8 && data.date.size() <= 30
+        && data.time is string && data.time.size() >= 4 && data.time.size() <= 10
+        && data.status in ['Pendente', 'Confirmado', 'Em andamento', 'Concluído', 'Recusado', 'Cancelado']
+        && (!('price' in data) || (data.price is number && data.price >= 0))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuote(data) {
+      return data.keys().hasAll([
+          'code', 'clientId', 'clientName', 'serviceName', 'description',
+          'address', 'contactPeriod', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code', 'clientId', 'clientName', 'clientPhone', 'serviceName',
+          'description', 'address', 'contactPeriod', 'photoCount',
+          'status', 'estimatedValue', 'adminNotes', 'createdAt', 'updatedAt'
+        ])
+        && data.code is string && data.code.size() >= 4 && data.code.size() <= 32
+        && isValidId(data.clientId)
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
+        && (!('clientPhone' in data) || (data.clientPhone is string && data.clientPhone.size() <= 30))
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 100
+        && data.description is string && data.description.size() >= 4 && data.description.size() <= 1000
+        && data.address is string && data.address.size() >= 4 && data.address.size() <= 220
+        && data.contactPeriod in ['Manhã', 'Tarde', 'Qualquer']
+        && (!('photoCount' in data) || (data.photoCount is int && data.photoCount >= 0 && data.photoCount <= 10))
+        && data.status in ['Pendente', 'Em análise', 'Orçado', 'Aprovado', 'Recusado']
+        && (!('estimatedValue' in data) || (data.estimatedValue is number && data.estimatedValue >= 0))
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 600))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['userId', 'title', 'message', 'type', 'read', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'title', 'message', 'type', 'read', 'createdAt'])
+        && isValidId(data.userId)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 400
+        && data.type in ['appointment', 'quote', 'system']
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['title', 'category', 'mediaType', 'mediaUrl', 'authorId', 'createdAt'])
+        && data.keys().hasOnly(['title', 'category', 'mediaType', 'mediaUrl', 'authorId', 'createdAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
+        && data.mediaType in ['photo', 'video']
+        && data.mediaUrl is string && data.mediaUrl.size() >= 5 && data.mediaUrl.size() <= 1000
+        && isValidId(data.authorId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['clientId', 'clientName', 'serviceName', 'rating', 'comment', 'approved', 'createdAt'])
+        && data.keys().hasOnly(['clientId', 'clientName', 'serviceName', 'rating', 'comment', 'approved', 'dateLabel', 'createdAt'])
+        && isValidId(data.clientId)
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 100
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 100
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 4 && data.comment.size() <= 500
+        && data.approved is bool
+        && (!('dateLabel' in data) || (data.dateLabel is string && data.dateLabel.size() <= 30))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAvailability(data) {
+      return data.keys().hasAll(['weekdaysLabel', 'lunchLabel', 'saturdayLabel', 'sundayLabel', 'blockedDates', 'updatedAt'])
+        && data.keys().hasOnly(['weekdaysLabel', 'lunchLabel', 'saturdayLabel', 'sundayLabel', 'blockedDates', 'updatedAt'])
+        && data.weekdaysLabel is string && data.weekdaysLabel.size() <= 60
+        && data.lunchLabel is string && data.lunchLabel.size() <= 60
+        && data.saturdayLabel is string && data.saturdayLabel.size() <= 60
+        && data.sundayLabel is string && data.sundayLabel.size() <= 60
+        && data.blockedDates is list && data.blockedDates.size() <= 60
+        && (data.blockedDates.size() == 0 || (data.blockedDates[0] is string && data.blockedDates[0].size() <= 30))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFinancialEntry(data) {
+      return data.keys().hasAll(['title', 'category', 'amount', 'dateLabel', 'createdAt'])
+        && data.keys().hasOnly(['title', 'category', 'amount', 'dateLabel', 'createdAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && data.category in ['receita', 'previsto', 'despesa']
+        && data.amount is number && data.amount >= 0
+        && data.dateLabel is string && data.dateLabel.size() <= 30
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().role == 'client'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'cpf', 'whatsapp', 'phone', 'zipCode', 'street',
+              'number', 'neighborhood', 'complement', 'city', 'state',
+              'pushEnabled', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /appointments/{appointmentId} {
+      allow get: if isValidId(appointmentId) && (isAdmin() || (isSignedIn() && existing().clientId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().clientId == request.auth.uid);
+      allow create: if isValidId(appointmentId)
+        && isSignedIn()
+        && isValidAppointment(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (incoming().clientId == request.auth.uid && incoming().status == 'Pendente')
+        );
+      allow update: if isValidId(appointmentId)
+        && isSignedIn()
+        && isValidAppointment(incoming())
+        && incoming().clientId == existing().clientId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().clientId == request.auth.uid
+            && !(existing().status in ['Concluído', 'Recusado', 'Cancelado'])
+            && incoming().status == 'Cancelado'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(appointmentId) && isAdmin();
+    }
+
+    match /quotes/{quoteId} {
+      allow get: if isValidId(quoteId) && (isAdmin() || (isSignedIn() && existing().clientId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().clientId == request.auth.uid);
+      allow create: if isValidId(quoteId)
+        && isSignedIn()
+        && isValidQuote(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            incoming().clientId == request.auth.uid
+            && incoming().status == 'Pendente'
+            && !('estimatedValue' in incoming())
+            && !('adminNotes' in incoming())
+          )
+        );
+      allow update: if isValidId(quoteId)
+        && isSignedIn()
+        && isValidQuote(incoming())
+        && incoming().clientId == existing().clientId
+        && incoming().code == existing().code
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().clientId == request.auth.uid
+            && existing().status == 'Orçado'
+            && incoming().status in ['Aprovado', 'Recusado']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(quoteId) && isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(notificationId)
+        && isSignedIn()
+        && isValidNotification(incoming())
+        && incoming().createdAt == request.time
+        && (isAdmin() || incoming().userId == request.auth.uid);
+      allow update: if isValidId(notificationId)
+        && isSignedIn()
+        && isValidNotification(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['read'])
+          )
+        );
+      allow delete: if isValidId(notificationId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+    }
+
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isValidId(itemId)
+        && isAdmin()
+        && isValidGalleryItem(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(itemId)
+        && isAdmin()
+        && isValidGalleryItem(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category']);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin() || (isSignedIn() && existing().clientId == request.auth.uid));
+      allow list: if existing().approved == true || isAdmin() || (isSignedIn() && existing().clientId == request.auth.uid);
+      allow create: if isValidId(reviewId)
+        && isSignedIn()
+        && isValidReview(incoming())
+        && incoming().clientId == request.auth.uid
+        && incoming().approved == false
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(reviewId)
+        && isAdmin()
+        && isValidReview(incoming())
+        && incoming().clientId == existing().clientId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['approved', 'comment']);
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create, update: if isValidId(settingId)
+        && isAdmin()
+        && isValidAvailability(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    match /financials/{entryId} {
+      allow get: if isValidId(entryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(entryId)
+        && isAdmin()
+        && isValidFinancialEntry(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(entryId)
+        && isAdmin()
+        && isValidFinancialEntry(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+  }
+}

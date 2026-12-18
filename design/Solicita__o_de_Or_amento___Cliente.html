@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Orçamento — Carioca Soluções Elétricas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33a2679429e46df8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#08245F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#061A49',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#08245F',
+        'electric-yellow': '#FFC400',
+        'on-electric-yellow': '#251A00',
+        'yellow-container': '#FFEFD2',
+        'on-yellow-container': '#3F2E00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#052E16',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'surface-subtle': '#F4F6FA',
+        'on-surface-subtle': '#191C1F',
+        'surface-muted': '#EFF1F5',
+        'on-surface-muted': '#44474A',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-surface-subtle">
+
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-primary text-on-primary px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-deep text-on-primary border border-outline transition-colors duration-state-change ease-state-change hover:border-electric-yellow">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-lg text-on-primary leading-tight" data-design-text-token="title-lg">Solicitar orçamento</h1>
+          <span class="font-label text-label-sm text-electric-yellow leading-tight" data-design-text-token="label-sm">Análise direta pelo David</span>
+        </div>
+      </div>
+
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmzxxpB2yEndidpkGon1A5C-EZ8smgXl6ZaYTuQZ6yISpJOxeDuJ8GwRR6t5Kli6tajnSNkq-iYoWOH10WUy_Sx_gxqV2W8Hple4WB_jT2Fobu3-01IEILWQzrzb4KcPXlRtSJtileVQcwNbi8tDj5_-YRU13jKMWGcQTF__s0voBeYHMzO8yAADA5ecVzZzJD2CiRXp5uvXpImOFNqdTYWwM8_b7Bnp85fufdCKbC1xTWgJ__TPY4SL8" alt="Símbolo Carioca Soluções Elétricas" class="w-9 h-9 rounded-sm object-contain bg-primary-deep shrink-0" data-stitch-original-src="cc33b2ff768ee312===../../uploads/logo-da-empresa-f9619c.jpg">
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-md pt-gutter-lg pb-12">
+
+      <!-- Confirmação de Envio (oculta até envio) -->
+      <section id="budget-confirmation" class="hidden bg-surface border border-success rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-1 font-label text-label-sm bg-success text-on-success px-2.5 py-1 rounded-full" data-design-text-token="label-sm">
+            Solicitação registrada
+          </span>
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">ORC-2026-042</span>
+        </div>
+        <h2 class="font-title text-title-md text-primary" data-design-text-token="title-md">Pedido enviado para análise do David</h2>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Assim que o orçamento for avaliado, você receberá o valor estimado e o documento em PDF na sua Área do Cliente.
+        </p>
+      </section>
+
+      <!-- Formulário de Orçamento (Seção 8) -->
+      <form id="budget-form" class="flex flex-col gap-gutter-md">
+
+        <!-- 1. Serviço e Descrição -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">1. Detalhes do serviço</span>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Serviço desejado</span>
+            <select required class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Manutenção de quadros elétricos" selected>Manutenção de quadros elétricos</option>
+              <option value="Instalações elétricas">Instalações elétricas</option>
+              <option value="Manutenção elétrica">Manutenção elétrica</option>
+              <option value="Troca de tomadas">Troca de tomadas</option>
+              <option value="Troca de interruptores">Troca de interruptores</option>
+              <option value="Instalação de luminárias">Instalação de luminárias</option>
+              <option value="Instalação de chuveiros">Instalação de chuveiros</option>
+              <option value="Reparos elétricos">Reparos elétricos</option>
+              <option value="Outros serviços">Outros serviços</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Descrição da necessidade</span>
+            <textarea rows="3" required class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary" placeholder="Explique o que precisa ser feito, quantidade de pontos ou sintomas observados...">Quadro de distribuição apresentando aquecimento no disjuntor do chuveiro e necessidade de identificação dos circuitos.</textarea>
+          </label>
+        </section>
+
+        <!-- 2. Endereço -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">2. Endereço do atendimento</span>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Rua, número e bairro (Cascavel-PR)</span>
+            <input type="text" required value="Rua Paraná, 1420 — Centro, Cascavel-PR" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+        </section>
+
+        <!-- 3. Fotos Opcionais -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">3. Fotos opcionais</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ajuda na avaliação</span>
+          </div>
+
+          <label for="budget-photos-input" class="border border-dashed border-outline rounded-md bg-surface-subtle p-gutter-md flex flex-col items-center justify-center text-center gap-1 cursor-pointer hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Anexar fotos do local</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">JPG ou PNG do quadro, tomada ou luminária</span>
+            <input id="budget-photos-input" type="file" accept="image/*" multiple class="hidden">
+          </label>
+
+          <div id="photo-preview-grid" class="grid grid-cols-3 gap-gutter-sm">
+            <div class="relative rounded overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSxajYNUymtcpNdLSO0EGkss4sRj_NtVdlMOIhwY_wz34Q0ErdUYtoGqSklczz-OB6WscHfZag_oA76-yIoDN53KEHINAScYHW5U_4mn29aHAdqUXeqoCjUQD_fca_c9fOHNq2vjYkapdj_GRuZfZbBOIG6MGOWap3BSRFEbGyuTareqzUAttHv64PvgmuQyvOZq4_jJ4yneblCuyrmMVKv4uWB-g2uMan-4hWYy8_Ki8_hSuKIhKNcvU" alt="Foto anexada do quadro elétrico" class="w-full h-20 object-cover" data-stitch-original-src="1f294abfd5701a4f===../../uploads/painel-el-trico-organizado-com-disjuntor-72723e.png">
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Melhor Período para Contato -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">4. Melhor período para contato</span>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="cursor-pointer">
+              <input type="radio" name="contact-period" value="Manhã" checked class="peer sr-only">
+              <div class="py-2.5 px-2 rounded border border-outline-variant bg-surface-subtle text-center font-label text-label-sm text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-colors">
+                Manhã
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="contact-period" value="Tarde" class="peer sr-only">
+              <div class="py-2.5 px-2 rounded border border-outline-variant bg-surface-subtle text-center font-label text-label-sm text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-colors">
+                Tarde
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="contact-period" value="Qualquer" class="peer sr-only">
+              <div class="py-2.5 px-2 rounded border border-outline-variant bg-surface-subtle text-center font-label text-label-sm text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-colors">
+                Qualquer
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Aviso de Valor Informado pelo Profissional -->
+        <div class="bg-yellow-container text-on-yellow-container rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            O valor estimado é informado exclusivamente pelo David após análise técnica da sua solicitação, com opção de emissão em PDF.
+          </p>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-electric-yellow text-on-electric-yellow px-gutter-lg py-3.5 rounded font-label text-label-lg hover:bg-yellow-container transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">request_quote</span>
+          <span data-design-text-token="label-lg">Enviar pedido de orçamento</span>
+        </button>
+
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('budget-photos-input');
+      var grid = document.getElementById('photo-preview-grid');
+      var form = document.getElementById('budget-form');
+      var confirmation = document.getElementById('budget-confirmation');
+
+      if (input && grid) {
+        input.addEventListener('change', function () {
+          var files = Array.prototype.slice.call(input.files || []);
+          files.forEach(function (file) {
+            var url = URL.createObjectURL(file);
+            var wrap = document.createElement('div');
+            wrap.className = 'relative rounded overflow-hidden border border-outline-variant';
+            var img = document.createElement('img');
+            img.src = url;
+            img.alt = file.name;
+            img.className = 'w-full h-20 object-cover';
+            wrap.appendChild(img);
+            grid.appendChild(wrap);
+          });
+        });
+      }
+
+      if (form && confirmation) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          confirmation.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

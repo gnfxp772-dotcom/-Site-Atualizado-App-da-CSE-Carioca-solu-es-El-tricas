@@ -1,0 +1,6 @@
+{
+  "name": "Carioca Soluções Elétricas",
+  "description": "Eletricista em Cascavel-PR. Serviços de instalação, manutenção e reparos elétricos com atendimento a domicílio, agendamento online, solicitação de orçamento e painel administrativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo — David | Carioca Soluções Elétricas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33a2679429e46df8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#08245F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#061A49',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#08245F',
+        'electric-yellow': '#FFC400',
+        'on-electric-yellow': '#251A00',
+        'yellow-container': '#FFEFD2',
+        'on-yellow-container': '#3F2E00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#052E16',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'surface-subtle': '#F4F6FA',
+        'on-surface-subtle': '#191C1F',
+        'surface-muted': '#EFF1F5',
+        'on-surface-muted': '#44474A',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Administrativa (12 módulos da Seção 11) -->
+    <aside class="lg:w-64 lg:min-h-screen bg-primary-deep text-on-primary-deep flex flex-col justify-between shrink-0">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="p-gutter-md border-b border-primary flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmzxxpB2yEndidpkGon1A5C-EZ8smgXl6ZaYTuQZ6yISpJOxeDuJ8GwRR6t5Kli6tajnSNkq-iYoWOH10WUy_Sx_gxqV2W8Hple4WB_jT2Fobu3-01IEILWQzrzb4KcPXlRtSJtileVQcwNbi8tDj5_-YRU13jKMWGcQTF__s0voBeYHMzO8yAADA5ecVzZzJD2CiRXp5uvXpImOFNqdTYWwM8_b7Bnp85fufdCKbC1xTWgJ__TPY4SL8" alt="Logotipo oficial Carioca Soluções Elétricas" class="w-10 h-10 rounded-sm object-contain bg-primary shrink-0" data-stitch-original-src="cc33b2ff768ee312===../../uploads/logo-da-empresa-f9619c.jpg">
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-primary-deep leading-tight" data-design-text-token="title-md">CARIOCA</span>
+              <span class="font-label text-label-sm text-electric-yellow leading-tight" data-design-text-token="label-sm">Painel do David</span>
+            </div>
+          </div>
+
+          <button id="admin-menu-toggle" type="button" aria-label="Alternar menu administrativo" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary border border-outline">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Menu -->
+        <nav id="admin-nav" aria-label="Menu administrativo" class="hidden lg:flex flex-col gap-1 p-gutter-sm">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-electric-yellow font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#agenda" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Agenda</span>
+          </a>
+          <a href="#clientes" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Clientes</span>
+          </a>
+          <a href="#solicitacoes" class="flex items-center justify-between px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inbox</span>
+              <span data-design-text-token="label-lg">Solicitações</span>
+            </span>
+            <span class="font-mono text-label-sm bg-electric-yellow text-on-electric-yellow px-2 py-0.5 rounded-full tabular-nums">3</span>
+          </a>
+          <a href="#orcamentos" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">request_quote</span>
+            <span data-design-text-token="label-lg">Orçamentos</span>
+          </a>
+          <a href="#servicos" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg">Serviços</span>
+          </a>
+          <a href="#disponibilidade" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Disponibilidade</span>
+          </a>
+          <a href="#historico" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Histórico</span>
+          </a>
+          <a href="#galeria" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg">Galeria</span>
+          </a>
+          <a href="#avaliacoes" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">star</span>
+            <span data-design-text-token="label-lg">Avaliações</span>
+          </a>
+          <a href="#financeiro" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Financeiro</span>
+          </a>
+          <a href="#configuracoes" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Configurações</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex p-gutter-md border-t border-primary items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-on-primary-deep" data-design-text-token="label-lg">David</span>
+          <span class="font-body text-body-sm text-electric-yellow" data-design-text-token="body-sm">Administrador</span>
+        </div>
+        <button type="button" aria-label="Sair com segurança" class="p-2 rounded bg-primary text-on-primary hover:text-electric-yellow">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-surface border-b border-outline-variant px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">
+            Dashboard de Gestão — Carioca Soluções Elétricas
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Cascavel-PR · Fuso horário America/Sao_Paulo · Quinta-feira, 17/12/2026
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="#disponibilidade" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary border border-outline-variant px-gutter-md py-2 rounded font-label text-label-lg hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">block</span>
+            <span data-design-text-token="label-lg">Bloquear horário</span>
+          </a>
+          <a href="#agenda" class="inline-flex items-center gap-gutter-xs bg-electric-yellow text-on-electric-yellow px-gutter-md py-2 rounded font-label text-label-lg hover:bg-yellow-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Novo compromisso</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md md:p-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- 8 Métricas Oficiais do Dashboard (Seção 11) -->
+        <section id="dashboard" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total de clientes</span>
+            <span class="font-headline text-headline-lg-mobile text-primary tabular-nums" data-design-text-token="headline-lg-mobile">42</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Agendamentos de hoje</span>
+            <span class="font-headline text-headline-lg-mobile text-primary tabular-nums" data-design-text-token="headline-lg-mobile">3</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Próximos atendimentos</span>
+            <span class="font-headline text-headline-lg-mobile text-primary tabular-nums" data-design-text-token="headline-lg-mobile">7</span>
+          </article>
+          <article class="bg-yellow-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-yellow-container" data-design-text-token="label-sm">Solicitações pendentes</span>
+            <span class="font-headline text-headline-lg-mobile text-on-yellow-container tabular-nums" data-design-text-token="headline-lg-mobile">3</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Serviços confirmados</span>
+            <span class="font-headline text-headline-lg-mobile text-primary tabular-nums" data-design-text-token="headline-lg-mobile">5</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Serviços concluídos</span>
+            <span class="font-headline text-headline-lg-mobile text-success tabular-nums" data-design-text-token="headline-lg-mobile">28</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cancelamentos</span>
+            <span class="font-headline text-headline-lg-mobile text-error tabular-nums" data-design-text-token="headline-lg-mobile">1</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Orçamentos recebidos</span>
+            <span class="font-headline text-headline-lg-mobile text-primary tabular-nums" data-design-text-token="headline-lg-mobile">6</span>
+          </article>
+        </section>
+
+        <!-- Solicitações Pendentes + Minha Disponibilidade -->
+        <section id="solicitacoes" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Solicitações Pendentes -->
+          <div class="xl:col-span-8 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Solicitações e Agenda Recente</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Confirme, recuse ou gerencie reservas temporárias sem conflito de horário.</p>
+              </div>
+              <span class="font-label text-label-sm bg-yellow-container text-on-yellow-container px-2.5 py-1 rounded-full">Controle de conflitos ativo</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant">
+                    <th class="py-2.5 pr-3 font-label text-label-sm text-on-surface-muted">Cliente</th>
+                    <th class="py-2.5 pr-3 font-label text-label-sm text-on-surface-muted">Serviço</th>
+                    <th class="py-2.5 pr-3 font-label text-label-sm text-on-surface-muted">Data / Horário</th>
+                    <th class="py-2.5 pr-3 font-label text-label-sm text-on-surface-muted">Status</th>
+                    <th class="py-2.5 font-label text-label-sm text-on-surface-muted text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-3 pr-3">
+                      <div class="font-label text-label-lg text-primary">Mariana Silva</div>
+                      <div class="font-body text-body-sm text-on-surface-muted">Centro · Cascavel</div>
+                    </td>
+                    <td class="py-3 pr-3 font-body text-body-sm text-on-surface">Troca de tomadas</td>
+                    <td class="py-3 pr-3 font-mono text-mono-md text-on-surface tabular-nums">21/12 · 13:30</td>
+                    <td class="py-3 pr-3">
+                      <span class="status-badge font-label text-label-sm bg-yellow-container text-on-yellow-container px-2.5 py-0.5 rounded-full">Pendente</span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="confirm-row-btn bg-primary text-on-primary px-2.5 py-1 rounded font-label text-label-sm hover:bg-primary-deep">Confirmar</button>
+                        <button type="button" class="refuse-row-btn bg-surface-subtle text-error border border-outline-variant px-2.5 py-1 rounded font-label text-label-sm hover:bg-surface-muted">Recusar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3">
+                      <div class="font-label text-label-lg text-primary">Carlos Eduardo</div>
+                      <div class="font-body text-body-sm text-on-surface-muted">Neva · Cascavel</div>
+                    </td>
+                    <td class="py-3 pr-3 font-body text-body-sm text-on-surface">Manutenção de quadros elétricos</td>
+                    <td class="py-3 pr-3 font-mono text-mono-md text-on-surface tabular-nums">18/12 · 09:00</td>
+                    <td class="py-3 pr-3">
+                      <span class="status-badge font-label text-label-sm bg-yellow-container text-on-yellow-container px-2.5 py-0.5 rounded-full">Pendente</span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="confirm-row-btn bg-primary text-on-primary px-2.5 py-1 rounded font-label text-label-sm hover:bg-primary-deep">Confirmar</button>
+                        <button type="button" class="refuse-row-btn bg-surface-subtle text-error border border-outline-variant px-2.5 py-1 rounded font-label text-label-sm hover:bg-surface-muted">Recusar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3">
+                      <div class="font-label text-label-lg text-primary">Fernanda Rocha</div>
+                      <div class="font-body text-body-sm text-on-surface-muted">Coqueiral · Cascavel</div>
+                    </td>
+                    <td class="py-3 pr-3 font-body text-body-sm text-on-surface">Instalação de chuveiro</td>
+                    <td class="py-3 pr-3 font-mono text-mono-md text-on-surface tabular-nums">19/12 · 10:00</td>
+                    <td class="py-3 pr-3">
+                      <span class="status-badge font-label text-label-sm bg-success text-on-success px-2.5 py-0.5 rounded-full">Confirmado</span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <a href="https://wa.me/5545998014620" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-whatsapp-green text-on-whatsapp-green px-2.5 py-1 rounded font-label text-label-sm">WhatsApp</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Módulo MINHA DISPONIBILIDADE (Seção 10) -->
+          <div id="disponibilidade" class="xl:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">MINHA DISPONIBILIDADE</h2>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">edit_calendar</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-surface-subtle rounded p-3 flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Segunda a sexta</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">08:00 – 18:00</span>
+              </div>
+              <div class="bg-surface-subtle rounded p-3 flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Almoço</span>
+                <span class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">12:00 – 13:00</span>
+              </div>
+              <div class="bg-surface-subtle rounded p-3 flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sábado</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">08:00 – 12:00</span>
+              </div>
+              <div class="bg-surface-subtle rounded p-3 flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-muted" data-design-text-token="label-lg">Domingo</span>
+                <span class="font-label text-label-sm bg-surface-muted text-on-surface-muted px-2.5 py-0.5 rounded-full">Indisponível</span>
+              </div>
+            </div>
+
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-2.5 rounded font-label text-label-lg hover:bg-primary-deep">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Editar horários e bloqueios</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Controle Financeiro (Seção 12) -->
+        <section id="financeiro" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Controle Financeiro — Dezembro 2026</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Separação clara entre valores previstos em orçamentos, faturados e efetivamente pagos.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="bg-surface-subtle text-primary border border-outline-variant px-3 py-2 rounded font-label text-label-sm hover:border-primary">Exportar PDF</button>
+              <button type="button" class="bg-surface-subtle text-primary border border-outline-variant px-3 py-2 rounded font-label text-label-sm hover:border-primary">Exportar Excel</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface-subtle border border-outline-variant rounded p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Receita efetivamente paga</span>
+              <span class="font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">R$ 4.850,00</span>
+            </div>
+            <div class="bg-surface-subtle border border-outline-variant rounded p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Valores previstos (orçamentos)</span>
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">R$ 1.920,00</span>
+            </div>
+            <div class="bg-surface-subtle border border-outline-variant rounded p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Despesas (materiais / desloc.)</span>
+              <span class="font-headline text-headline-md text-error tabular-nums" data-design-text-token="headline-md">R$ 940,00</span>
+            </div>
+            <div class="bg-primary text-on-primary rounded p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-electric-yellow" data-design-text-token="label-sm">Saldo líquido estimado</span>
+              <span class="font-headline text-headline-md text-on-primary tabular-nums" data-design-text-token="headline-md">R$ 3.910,00</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('admin-menu-toggle');
+      var nav = document.getElementById('admin-nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+
+      document.querySelectorAll('.confirm-row-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (!row) return;
+          var badge = row.querySelector('.status-badge');
+          if (badge) {
+            badge.textContent = 'Confirmado';
+            badge.className = 'status-badge font-label text-label-sm bg-success text-on-success px-2.5 py-0.5 rounded-full';
+          }
+        });
+      });
+
+      document.querySelectorAll('.refuse-row-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (!row) return;
+          var badge = row.querySelector('.status-badge');
+          if (badge) {
+            badge.textContent = 'Recusado';
+            badge.className = 'status-badge font-label text-label-sm bg-error text-on-error px-2.5 py-0.5 rounded-full';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

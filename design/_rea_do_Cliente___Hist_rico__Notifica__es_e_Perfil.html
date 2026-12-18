@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico, Notificações e Perfil — Carioca Soluções Elétricas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33a2679429e46df8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#08245F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#061A49',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#08245F',
+        'electric-yellow': '#FFC400',
+        'on-electric-yellow': '#251A00',
+        'yellow-container': '#FFEFD2',
+        'on-yellow-container': '#3F2E00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#052E16',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'surface-subtle': '#F4F6FA',
+        'on-surface-subtle': '#191C1F',
+        'surface-muted': '#EFF1F5',
+        'on-surface-muted': '#44474A',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-surface-subtle">
+
+    <!-- App Top Header -->
+    <header class="sticky top-0 z-30 bg-primary text-on-primary px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmzxxpB2yEndidpkGon1A5C-EZ8smgXl6ZaYTuQZ6yISpJOxeDuJ8GwRR6t5Kli6tajnSNkq-iYoWOH10WUy_Sx_gxqV2W8Hple4WB_jT2Fobu3-01IEILWQzrzb4KcPXlRtSJtileVQcwNbi8tDj5_-YRU13jKMWGcQTF__s0voBeYHMzO8yAADA5ecVzZzJD2CiRXp5uvXpImOFNqdTYWwM8_b7Bnp85fufdCKbC1xTWgJ__TPY4SL8" alt="Símbolo oficial Carioca Soluções Elétricas" class="w-10 h-10 rounded-sm object-contain bg-primary-deep shrink-0" data-stitch-original-src="cc33b2ff768ee312===../../uploads/logo-da-empresa-f9619c.jpg">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">Mariana Silva</h1>
+          <span class="font-label text-label-sm text-electric-yellow leading-tight" data-design-text-token="label-sm">Área do Cliente · Cascavel-PR</span>
+        </div>
+      </div>
+
+      <button type="button" aria-label="Sair com segurança" class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-deep text-on-primary border border-outline hover:border-electric-yellow">
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-md pt-gutter-md pb-24">
+
+      <!-- Sub-navegação por abas -->
+      <div role="tablist" aria-label="Seções da conta" class="grid grid-cols-3 gap-1 bg-surface p-1 rounded-md border border-outline-variant">
+        <button type="button" data-tab="historico" role="tab" aria-selected="true" class="tab-btn py-2 px-2 rounded font-label text-label-sm bg-primary text-on-primary transition-colors">
+          Histórico
+        </button>
+        <button type="button" data-tab="notificacoes" role="tab" aria-selected="false" class="tab-btn py-2 px-2 rounded font-label text-label-sm text-on-surface-muted hover:text-primary transition-colors">
+          Notificações
+        </button>
+        <button type="button" data-tab="perfil" role="tab" aria-selected="false" class="tab-btn py-2 px-2 rounded font-label text-label-sm text-on-surface-muted hover:text-primary transition-colors">
+          Meu Perfil
+        </button>
+      </div>
+
+      <!-- Painel 1: Histórico de Serviços (Seção 13) -->
+      <section id="tab-panel-historico" class="tab-panel flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Meus atendimentos</h2>
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">2 registros</span>
+        </div>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Instalação de luminárias</h3>
+              <p class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">04/12/2026 · 09:30</p>
+            </div>
+            <span class="font-label text-label-sm bg-success text-on-success px-2.5 py-0.5 rounded-full shrink-0" data-design-text-token="label-sm">Concluído</span>
+          </header>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Instalação de 2 plafons de LED na sala e revisão do interruptor paralelo.
+          </p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Concluído em 04/12/2026</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">R$ 280,00</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Troca de tomadas</h3>
+              <p class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">12/11/2026 · 15:00</p>
+            </div>
+            <span class="font-label text-label-sm bg-success text-on-success px-2.5 py-0.5 rounded-full shrink-0" data-design-text-token="label-sm">Concluído</span>
+          </header>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Substituição de 4 tomadas 10A/20A na cozinha e área de serviço.
+          </p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Concluído em 12/11/2026</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">R$ 220,00</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Painel 2: Notificações (Seção 14) -->
+      <section id="tab-panel-notificacoes" class="tab-panel hidden flex flex-col gap-gutter-sm">
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">notifications_active</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Alertas push (FCM / APNs)</span>
+          </div>
+          <input type="checkbox" checked aria-label="Ativar notificações push" class="rounded border-outline-variant text-primary focus:ring-primary">
+        </div>
+
+        <article class="bg-surface border border-primary rounded-md p-gutter-md flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Agendamento confirmado</span>
+            <span class="font-mono text-label-sm text-on-surface-muted tabular-nums">Hoje · 14:10</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            O David confirmou seu atendimento de Instalação de chuveiro para 19/12/2026 às 14:00.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-primary rounded-md p-gutter-md flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Orçamento em análise</span>
+            <span class="font-mono text-label-sm text-on-surface-muted tabular-nums">Ontem · 17:45</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Recebemos sua solicitação ORC-2026-041 para revisão de quadro elétrico.
+          </p>
+        </article>
+      </section>
+
+      <!-- Painel 3: Meu Perfil e LGPD (Seção 7 e 17) -->
+      <section id="tab-panel-perfil" class="tab-panel hidden flex flex-col gap-gutter-md">
+        <form class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">Dados cadastrais</span>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">WhatsApp</span>
+            <input type="tel" value="(45) 99912-3456" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Telefone</span>
+            <input type="tel" value="(45) 3222-1100" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Endereço (Cascavel-PR)</span>
+            <input type="text" value="Rua Paraná, 1420 — Centro, Cascavel-PR" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <button type="submit" class="mt-1 w-full bg-primary text-on-primary py-2.5 rounded font-label text-label-lg hover:bg-primary-deep transition-colors">
+            <span data-design-text-token="label-lg">Salvar alterações</span>
+          </button>
+        </form>
+
+        <!-- Ação LGPD isolada -->
+        <div class="bg-surface border border-error rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-error uppercase tracking-wider" data-design-text-token="label-sm">Privacidade e LGPD</span>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Você pode solicitar a exclusão da sua conta e dos seus dados pessoais a qualquer momento, conforme a Lei Geral de Proteção de Dados.
+          </p>
+          <button type="button" class="w-full bg-surface-subtle text-error border border-error py-2.5 rounded font-label text-label-lg hover:bg-error hover:text-on-error transition-colors">
+            <span data-design-text-token="label-lg">Solicitar exclusão de conta</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Navegação Inferior (5 abas oficiais da Seção 15) -->
+    <nav aria-label="Navegação inferior do aplicativo" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-surface border-t border-outline-variant px-2 py-2 grid grid-cols-5 items-center">
+      <a href="#inicio" class="flex flex-col items-center gap-0.5 text-on-surface-muted hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Início</span>
+      </a>
+      <a href="#servicos" class="flex flex-col items-center gap-0.5 text-on-surface-muted hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Serviços</span>
+      </a>
+      <a href="#agendamentos" class="flex flex-col items-center gap-0.5 text-on-surface-muted hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Agenda</span>
+      </a>
+      <a href="#perfil" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+      <a href="https://wa.me/5545998014620" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-0.5 text-on-surface-muted hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Contato</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            b.className = 'tab-btn py-2 px-2 rounded font-label text-label-sm text-on-surface-muted hover:text-primary transition-colors';
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.className = 'tab-btn py-2 px-2 rounded font-label text-label-sm bg-primary text-on-primary transition-colors';
+          btn.setAttribute('aria-selected', 'true');
+
+          panels.forEach(function (p) {
+            if (p.id === 'tab-panel-' + target) {
+              p.classList.remove('hidden');
+            } else {
+              p.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

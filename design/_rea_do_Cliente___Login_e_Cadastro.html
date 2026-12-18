@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Cliente — Login e Cadastro | Carioca Soluções Elétricas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33a2679429e46df8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#08245F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#061A49',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#08245F',
+        'electric-yellow': '#FFC400',
+        'on-electric-yellow': '#251A00',
+        'yellow-container': '#FFEFD2',
+        'on-yellow-container': '#3F2E00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#052E16',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'surface-subtle': '#F4F6FA',
+        'on-surface-subtle': '#191C1F',
+        'surface-muted': '#EFF1F5',
+        'on-surface-muted': '#44474A',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-surface-subtle">
+
+    <!-- Brand Header -->
+    <header class="bg-primary text-on-primary px-gutter-md pt-gutter-lg pb-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmzxxpB2yEndidpkGon1A5C-EZ8smgXl6ZaYTuQZ6yISpJOxeDuJ8GwRR6t5Kli6tajnSNkq-iYoWOH10WUy_Sx_gxqV2W8Hple4WB_jT2Fobu3-01IEILWQzrzb4KcPXlRtSJtileVQcwNbi8tDj5_-YRU13jKMWGcQTF__s0voBeYHMzO8yAADA5ecVzZzJD2CiRXp5uvXpImOFNqdTYWwM8_b7Bnp85fufdCKbC1xTWgJ__TPY4SL8" alt="Logotipo oficial Carioca Soluções Elétricas" class="w-20 h-20 rounded-md object-contain bg-primary-deep border border-primary-deep" data-stitch-original-src="cc33b2ff768ee312===../../uploads/logo-da-empresa-f9619c.jpg">
+      <div class="flex flex-col gap-0.5">
+        <h1 class="font-headline text-headline-lg-mobile text-on-primary" data-design-text-token="headline-lg-mobile">
+          Área do Cliente
+        </h1>
+        <p class="font-body text-body-sm text-electric-yellow" data-design-text-token="body-sm">
+          Segurança e qualidade em cada conexão.
+        </p>
+      </div>
+    </header>
+
+    <!-- Auth Card -->
+    <main class="flex-1 px-gutter-md -mt-4 pb-12 flex flex-col gap-gutter-md">
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+
+        <!-- Tabs: Entrar / Criar conta -->
+        <div role="tablist" aria-label="Modo de acesso" class="grid grid-cols-2 gap-1 bg-surface-subtle p-1 rounded border border-outline-variant">
+          <button id="tab-login" type="button" role="tab" aria-selected="true" class="py-2 rounded font-label text-label-lg bg-primary text-on-primary transition-colors">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+          <button id="tab-register" type="button" role="tab" aria-selected="false" class="py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors">
+            <span data-design-text-token="label-lg">Criar conta</span>
+          </button>
+        </div>
+
+        <!-- Painel: Login -->
+        <form id="panel-login" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">E-mail</span>
+            <input type="email" required placeholder="seuemail@exemplo.com" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Senha</span>
+            <div class="relative">
+              <input id="login-password" type="password" required placeholder="Digite sua senha" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-md text-on-surface pr-10 focus:border-primary focus:ring-primary">
+              <button type="button" id="toggle-login-password" aria-label="Mostrar ou ocultar senha" class="absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-primary p-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Manter conectado</span>
+            </label>
+            <a href="#recuperar-senha" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
+              Esqueci minha senha
+            </a>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-3 rounded font-label text-label-lg hover:bg-primary-deep transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Entrar na Área do Cliente</span>
+          </button>
+        </form>
+
+        <!-- Painel: Cadastro Completo (Seção 7) -->
+        <form id="panel-register" class="hidden flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Nome completo</span>
+            <input type="text" required placeholder="Ex: Mariana Oliveira" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">CPF</span>
+              <input type="text" required placeholder="000.000.000-00" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">WhatsApp</span>
+              <input type="tel" required placeholder="(45) 99999-0000" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Telefone</span>
+              <input type="tel" placeholder="(45) 3000-0000" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">E-mail</span>
+              <input type="email" required placeholder="nome@exemplo.com" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Senha</span>
+              <input type="password" required placeholder="Mínimo 6 dígitos" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Confirmar senha</span>
+              <input type="password" required placeholder="Repita a senha" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="pt-gutter-xs border-t border-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">Endereço para atendimento</span>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="col-span-1 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">CEP</span>
+                <input type="text" required placeholder="85810-011" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+              <label class="col-span-2 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Rua</span>
+                <input type="text" required placeholder="Rua Paraná" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="col-span-1 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Número</span>
+                <input type="text" required placeholder="1420" class="w-full rounded border-outline-variant bg-surface-subtle font-mono text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+              <label class="col-span-2 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Bairro</span>
+                <input type="text" required placeholder="Centro" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="col-span-1 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Compl.</span>
+                <input type="text" placeholder="Casa / Apto" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+              <label class="col-span-1 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cidade</span>
+                <input type="text" required value="Cascavel" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+              <label class="col-span-1 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Estado</span>
+                <input type="text" required value="PR" class="w-full rounded border-outline-variant bg-surface-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </label>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2 pt-1 cursor-pointer">
+            <input type="checkbox" required class="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              Concordo com a Política de Privacidade e os Termos de Uso (LGPD) para tratamento dos meus dados de atendimento.
+            </span>
+          </label>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-electric-yellow text-on-electric-yellow px-gutter-lg py-3 rounded font-label text-label-lg hover:bg-yellow-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Concluir cadastro</span>
+          </button>
+        </form>
+
+      </section>
+
+      <!-- Segurança LGPD -->
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">lock</span>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Seus dados pessoais são protegidos conforme a LGPD e utilizados apenas para seus orçamentos e agendamentos.
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabLogin = document.getElementById('tab-login');
+      var tabRegister = document.getElementById('tab-register');
+      var panelLogin = document.getElementById('panel-login');
+      var panelRegister = document.getElementById('panel-register');
+      var togglePass = document.getElementById('toggle-login-password');
+      var loginPass = document.getElementById('login-password');
+
+      if (tabLogin && tabRegister && panelLogin && panelRegister) {
+        tabLogin.addEventListener('click', function () {
+          tabLogin.className = 'py-2 rounded font-label text-label-lg bg-primary text-on-primary transition-colors';
+          tabRegister.className = 'py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors';
+          tabLogin.setAttribute('aria-selected', 'true');
+          tabRegister.setAttribute('aria-selected', 'false');
+          panelLogin.classList.remove('hidden');
+          panelRegister.classList.add('hidden');
+        });
+
+        tabRegister.addEventListener('click', function () {
+          tabRegister.className = 'py-2 rounded font-label text-label-lg bg-primary text-on-primary transition-colors';
+          tabLogin.className = 'py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors';
+          tabRegister.setAttribute('aria-selected', 'true');
+          tabLogin.setAttribute('aria-selected', 'false');
+          panelRegister.classList.remove('hidden');
+          panelLogin.classList.add('hidden');
+        });
+      }
+
+      if (togglePass && loginPass) {
+        togglePass.addEventListener('click', function () {
+          var isPass = loginPass.getAttribute('type') === 'password';
+          loginPass.setAttribute('type', isPass ? 'text' : 'password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

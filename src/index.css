@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #08245F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-deep: #061A49;
+  --color-on-primary-deep: #FFFFFF;
+  --color-primary-container: #DBE1FF;
+  --color-on-primary-container: #08245F;
+  --color-electric-yellow: #FFC400;
+  --color-on-electric-yellow: #251A00;
+  --color-yellow-container: #FFEFD2;
+  --color-on-yellow-container: #3F2E00;
+  --color-whatsapp-green: #25D366;
+  --color-on-whatsapp-green: #052E16;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #191C1F;
+  --color-surface-subtle: #F4F6FA;
+  --color-on-surface-subtle: #191C1F;
+  --color-surface-muted: #EFF1F5;
+  --color-on-surface-muted: #44474A;
+  --color-outline: #C4C7CA;
+  --color-outline-variant: #E0E3E6;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-success: #166534;
+  --color-on-success: #FFFFFF;
+
+  --font-display: "Jost", sans-serif;
+  --font-headline: "Jost", sans-serif;
+  --font-title: "Jost", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-label: "Radio Canada Big", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

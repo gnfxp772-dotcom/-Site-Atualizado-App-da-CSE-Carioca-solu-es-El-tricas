@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Dados cadastrais e de atendimento do cliente na Carioca Soluções Elétricas.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "zipCode": { "type": "string", "maxLength": 16 },
+        "street": { "type": "string", "maxLength": 160 },
+        "number": { "type": "string", "maxLength": 20 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "complement": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 10 },
+        "pushEnabled": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Agendamento de atendimento elétrico em Cascavel-PR.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "clientNeighborhood": { "type": "string", "maxLength": 80 },
+        "clientAddress": { "type": "string", "minLength": 4, "maxLength": 220 },
+        "clientPhone": { "type": "string", "maxLength": 30 },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 800 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "time": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "status": {
+          "type": "string",
+          "enum": ["Pendente", "Confirmado", "Em andamento", "Concluído", "Recusado", "Cancelado"]
+        },
+        "price": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "clientAddress", "serviceName", "date", "time", "status", "createdAt", "updatedAt"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Solicitação de orçamento enviada pelo cliente para análise do David.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "clientPhone": { "type": "string", "maxLength": 30 },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 220 },
+        "contactPeriod": { "type": "string", "enum": ["Manhã", "Tarde", "Qualquer"] },
+        "photoCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Pendente", "Em análise", "Orçado", "Aprovado", "Recusado"] },
+        "estimatedValue": { "type": "number" },
+        "adminNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "clientId", "clientName", "serviceName", "description", "address", "contactPeriod", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Notificações sobre status de agendamentos e orçamentos.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["appointment", "quote", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Registro fotográfico ou vídeo de serviço realizado pela empresa.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "mediaType": { "type": "string", "enum": ["photo", "video"] },
+        "mediaUrl": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "mediaType", "mediaUrl", "authorId", "createdAt"]
+    },
+    "ReviewItem": {
+      "title": "ReviewItem",
+      "description": "Avaliação verificada e moderada de cliente atendido.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "approved": { "type": "boolean" },
+        "dateLabel": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "serviceName", "rating", "comment", "approved", "createdAt"]
+    },
+    "AvailabilityConfig": {
+      "title": "AvailabilityConfig",
+      "description": "Configuração de horários de atendimento e datas bloqueadas pelo David.",
+      "type": "object",
+      "properties": {
+        "weekdaysLabel": { "type": "string", "maxLength": 60 },
+        "lunchLabel": { "type": "string", "maxLength": 60 },
+        "saturdayLabel": { "type": "string", "maxLength": 60 },
+        "sundayLabel": { "type": "string", "maxLength": 60 },
+        "blockedDates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weekdaysLabel", "lunchLabel", "saturdayLabel", "sundayLabel", "blockedDates", "updatedAt"]
+    },
+    "FinancialEntry": {
+      "title": "FinancialEntry",
+      "description": "Lançamento financeiro administrativo (receitas, previstos, despesas).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["receita", "previsto", "despesa"] },
+        "amount": { "type": "number" },
+        "dateLabel": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amount", "dateLabel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis privados de clientes (PII isolada para o titular e administrador)."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Agendamentos de serviços elétricos."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Pedidos de orçamento enviados pelos clientes."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Notificações individuais por usuário."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Galeria pública de trabalhos realizados."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewItem" },
+      "description": "Avaliações de clientes com moderação administrativa."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AvailabilityConfig" },
+      "description": "Disponibilidade de horários e bloqueios do profissional."
+    },
+    "/financials/{entryId}": {
+      "schema": { "$ref": "#/entities/FinancialEntry" },
+      "description": "Registros financeiros restritos ao painel administrativo."
+    }
+  }
+}
